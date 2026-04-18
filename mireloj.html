@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reloj Digital</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #282c34;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+        }
+        .reloj-container {
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #61dafb;
+            border-radius: 15px;
+            background-color: #20232a;
+        }
+        #hora { font-size: 3rem; font-weight: bold; }
+        #fecha { font-size: 1.2rem; color: #61dafb; }
+    </style>
+</head>
+<body>
+
+    <div class="reloj-container">
+        <div id="hora">00:00:00</div>
+        <div id="fecha">Cargando fecha...</div>
+    </div>
+
+    <script>
+        function actualizarReloj() {
+            const ahora = new Date();
+            
+            // Formato de hora
+            const hora = ahora.toLocaleTimeString('es-ES');
+            // Formato de fecha
+            const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const fecha = ahora.toLocaleDateString('es-ES', opciones);
+            
+            document.getElementById('hora').textContent = hora;
+            document.getElementById('fecha').textContent = fecha;
+        }
+
+        // Actualizar cada segundo
+        setInterval(actualizarReloj, 1000);
+        actualizarReloj(); // Llamada inicial
+    </script>
+</body>
+</html>
